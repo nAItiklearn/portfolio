@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUp, Check, Copy, Pause, Play } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Copy, Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /* ───────────── Draggable stickers (from the old site) ───────────── */
@@ -162,13 +162,15 @@ export function ProfileCard({
           />
         </AnimatePresence>
       </button>
-      {/* Preload the real photo so the first flip is instant */}
-      <link rel="preload" as="image" href={photo} />
 
       <div>
         <button
           type="button"
           onClick={() => setReal((r) => !r)}
+          // Warm the cache on intent so the first flip is instant
+          onPointerEnter={() => {
+            new Image().src = photo;
+          }}
           aria-pressed={real}
           aria-label={real ? "Show avatar" : "Show real photo"}
           title={real ? "Back to avatar" : "See the real me"}
@@ -221,6 +223,15 @@ export function ProfileCard({
               <div className="w-full max-w-sm overflow-hidden rounded-xl">
                 <div ref={songHost} />
               </div>
+              {/* Spotify limits logged-out (esp. mobile) embeds to previews — offer the full track */}
+              <a
+                href={`https://open.spotify.com/track/${song.trackId}`}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-foreground"
+              >
+                Open in Spotify <ArrowUpRight className="size-3" />
+              </a>
             </div>
           </div>
         )}

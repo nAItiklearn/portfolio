@@ -29,7 +29,7 @@ export function ContactGrid() {
             )}
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border bg-background shadow-sm sm:size-9 md:size-10">
-              <Icon className="size-[18px]" strokeWidth={1.75} />
+              {s.icon === "spotify" ? <Icon className="size-[18px]" /> : <Icon className="size-[18px]" strokeWidth={1.75} />}
             </span>
             <span className="truncate text-[15px] sm:text-[15px] md:text-base">{s.label}</span>
             <ArrowUpRight className="ml-auto hidden size-4 shrink-0 min-[400px]:block text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
