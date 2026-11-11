@@ -62,6 +62,21 @@ export default function HomePage() {
             , and learning <span className={dashed}>SQL</span>.
           </li>
           <li>
+            Founder &amp; builder of{" "}
+            <a href="https://polishot.cam/" target="_blank" rel="noreferrer" className={dashed}>
+              Polishot
+            </a>
+            ,{" "}
+            <a href="https://krovi.tech/" target="_blank" rel="noreferrer" className={wavy}>
+              Krovi
+            </a>{" "}
+            and{" "}
+            <a href="https://naitiklearn.github.io/krova/" target="_blank" rel="noreferrer" className={double}>
+              Krova
+            </a>{" "}
+            — small, free, local-first tools I wish existed.
+          </li>
+          <li>
             Right now I&apos;m building{" "}
             <a href="https://github.com/nAItiklearn/gituda" target="_blank" rel="noreferrer" className={`${solid} font-semibold decoration-[3px]`}>
               gituda

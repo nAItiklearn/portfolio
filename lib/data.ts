@@ -54,6 +54,31 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "polishot",
+    name: "Polishot",
+    tagline: "Polished screenshots, private by default.",
+    description:
+      "Screenshot tool that captures, frames and exports, auto-covering emails, API keys and card numbers. Everything runs on-device, no account. Windows + Android.",
+    image: "/projects/polishot.webp",
+    gradient: "from-orange-200 via-stone-100 to-red-300",
+    tags: ["Windows", "Android", "On-device"],
+    website: "https://polishot.cam/",
+    featured: true,
+  },
+  {
+    slug: "krova",
+    name: "Krova",
+    tagline: "Every window, in its place.",
+    description:
+      "Free, offline window zone manager for Windows. Draw zones or let it auto-arrange windows as they open, with stacks, workspaces, hot corners and focus dim.",
+    image: "/projects/krova.webp",
+    gradient: "from-indigo-400 via-violet-200 to-purple-400",
+    tags: ["Rust", "Tauri", "Svelte"],
+    repo: "https://github.com/nAItiklearn/krova",
+    website: "https://naitiklearn.github.io/krova/",
+    featured: true,
+  },
+  {
     slug: "krovi",
     name: "Krovi",
     tagline: "Free tools in one desktop pill.",
@@ -67,6 +92,19 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "space-shooter",
+    name: "Space Shooter",
+    tagline: "Pygame arcade shooter.",
+    description:
+      "Arcade space shooter with custom sprite physics, particle explosions, dynamic wave difficulty, and real-time score tracking.",
+    image: "/projects/game.webp",
+    gradient: "from-indigo-300 via-violet-100 to-indigo-400",
+    tags: ["Python", "Pygame"],
+    repo: "https://github.com/nAItiklearn/SPACE-SHOOTER",
+    website: "https://naitiklearn.github.io/SPACE-SHOOTER/",
+    featured: true,
+  },
+  {
     slug: "scaffold",
     name: "Scaffold",
     tagline: "A local-first Markdown workspace.",
@@ -76,7 +114,6 @@ export const projects: Project[] = [
     gradient: "from-slate-300 via-zinc-100 to-blue-300",
     tags: ["Markdown", "Local-first", "Android"],
     website: "https://scaffold-rho-dusky.vercel.app/",
-    featured: true,
   },
   {
     slug: "egg",
@@ -89,7 +126,6 @@ export const projects: Project[] = [
     tags: ["FastAPI", "SQLAlchemy", "JWT"],
     repo: "https://github.com/nAItiklearn/Egg",
     website: "https://egg-snowy.vercel.app/",
-    featured: true,
   },
   {
     slug: "ai-research",
@@ -102,7 +138,6 @@ export const projects: Project[] = [
     tags: ["Python", "Gemini", "Streamlit"],
     repo: "https://github.com/nAItiklearn/ai-research-assistant",
     website: "https://multi-agent-assist.streamlit.app/",
-    featured: true,
   },
   {
     slug: "windy",
@@ -115,18 +150,6 @@ export const projects: Project[] = [
     tags: ["Rust", "Tauri", "JavaScript"],
     repo: "https://github.com/nAItiklearn/windy",
     website: "https://windy-beryl.vercel.app/",
-  },
-  {
-    slug: "krova",
-    name: "Krova",
-    tagline: "Snap windows into custom zones.",
-    description:
-      "A free, offline window zone manager. Draw zones per monitor, hold Shift and drop a window in to snap it. Early preview for Windows, no account or telemetry.",
-    image: "/projects/krova.webp",
-    gradient: "from-indigo-400 via-violet-200 to-purple-400",
-    tags: ["Rust", "Tauri", "Svelte"],
-    repo: "https://github.com/nAItiklearn/krova",
-    website: "https://naitiklearn.github.io/krova/",
   },
   {
     slug: "movie-recommender",
@@ -162,18 +185,6 @@ export const projects: Project[] = [
     tags: ["HTML", "CSS", "JavaScript"],
     repo: "https://github.com/nAItiklearn/BLACKWOOD-18-M2",
     website: "https://naitiklearn.github.io/BLACKWOOD-18-M2/",
-  },
-  {
-    slug: "space-shooter",
-    name: "Space Shooter",
-    tagline: "Pygame arcade shooter.",
-    description:
-      "Arcade space shooter with custom sprite physics, particle explosions, dynamic wave difficulty, and real-time score tracking.",
-    image: "/projects/game.webp",
-    gradient: "from-indigo-300 via-violet-100 to-indigo-400",
-    tags: ["Python", "Pygame"],
-    repo: "https://github.com/nAItiklearn/SPACE-SHOOTER",
-    website: "https://naitiklearn.github.io/SPACE-SHOOTER/",
   },
   {
     slug: "rabbit-hole",
