@@ -1,12 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
-import { ArrowUpRight, Github, Globe, Instagram, Linkedin, Lock, Mail } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Github, Globe, Instagram, Linkedin, Lock, Mail, X } from "lucide-react";
 import { site, socials, type Project } from "@/lib/data";
-import { SiSpotify } from "react-icons/si";
 import { Row } from "@/components/layout";
-import { BackToTop } from "@/components/personal";
 import { cn } from "@/lib/utils";
 
-const socialIcons = { github: Github, linkedin: Linkedin, instagram: Instagram, mail: Mail, spotify: SiSpotify };
+const socialIcons = { github: Github, x: X, linkedin: Linkedin, instagram: Instagram, mail: Mail };
 
 export function ContactGrid() {
   return (
@@ -29,7 +28,7 @@ export function ContactGrid() {
             )}
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border bg-background shadow-sm sm:size-9 md:size-10">
-              {s.icon === "spotify" ? <Icon className="size-[18px]" /> : <Icon className="size-[18px]" strokeWidth={1.75} />}
+              <Icon className="size-[18px]" strokeWidth={1.75} />
             </span>
             <span className="truncate text-[15px] sm:text-[15px] md:text-base">{s.label}</span>
             <ArrowUpRight className="ml-auto hidden size-4 shrink-0 min-[400px]:block text-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
@@ -42,11 +41,10 @@ export function ContactGrid() {
 
 export function ProjectGrid({ items }: { items: Project[] }) {
   return (
-    <Row innerClassName="grid gap-px bg-line px-0 sm:grid-cols-2 sm:px-0 [&>*]:bg-background">
+    <Row innerClassName="grid gap-x-8 px-0 sm:grid-cols-2 sm:px-0 [&>*]:border-b">
       {items.map((p) => (
         <ProjectCard key={p.slug} project={p} />
       ))}
-      {items.length % 2 === 1 && <div className="hidden sm:block" aria-hidden />}
     </Row>
   );
 }
@@ -54,21 +52,18 @@ export function ProjectGrid({ items }: { items: Project[] }) {
 function ProjectCard({ project: p }: { project: Project }) {
   const href = p.website ?? p.repo;
   return (
-    <article className="group flex flex-col p-4 sm:p-5">
+    <article className="group flex flex-col py-7 sm:py-9">
       <a
         href={href}
         target="_blank"
         rel="noreferrer"
-        className={cn(
-          "relative block aspect-[16/10] overflow-hidden rounded-xl bg-gradient-to-br dark:brightness-[.8] dark:saturate-[.85]",
-          p.gradient,
-        )}
+        className="relative block aspect-[16/10] overflow-hidden bg-card"
       >
         <img
           src={p.image}
           alt={`${p.name} screenshot`}
           loading="lazy"
-          className="absolute left-[9%] top-[13%] h-full w-[100%] rounded-tl-lg object-cover object-left-top shadow-xl ring-1 ring-black/5 transition-transform duration-500 group-hover:-translate-x-1 group-hover:-translate-y-1"
+          className="absolute inset-0 h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </a>
 
@@ -77,28 +72,12 @@ function ProjectCard({ project: p }: { project: Project }) {
           <h3 className="text-xl font-semibold tracking-tight">{p.name}</h3>
           <p className="text-sm text-muted">{p.tagline}</p>
         </div>
-        {p.website && (
-          <span className="mt-1 flex shrink-0 items-center gap-1.5 text-sm text-muted">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full motion-reduce:animate-none bg-emerald-500 opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-            </span>
-            Live
-          </span>
-        )}
       </div>
 
+      <p className="mt-3 text-sm text-muted">{p.tags.join(" · ")}</p>
       <p className="mt-3 text-[15px] leading-relaxed text-muted">{p.description}</p>
 
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        {p.tags.map((t) => (
-          <span key={t} className="rounded-md border bg-chip px-2 py-0.5 text-[13px]">
-            {t}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-auto flex items-center gap-2 pt-5">
+      <div className="mt-auto flex items-center gap-5 pt-4">
         {p.website && (
           <ActionLink href={p.website} label={`${p.name} live demo`} primary>
             <Globe className="size-4" strokeWidth={1.9} /> Demo
@@ -109,7 +88,7 @@ function ProjectCard({ project: p }: { project: Project }) {
             <Github className="size-4" strokeWidth={1.9} /> Repo
           </ActionLink>
         ) : (
-          <span className="inline-flex h-9 items-center gap-1.5 px-1 text-[13px] text-subtle">
+          <span className="inline-flex h-10 items-center gap-1.5 text-[13px] text-subtle">
             <Lock className="size-3.5" /> Closed source
           </span>
         )}
@@ -136,10 +115,8 @@ function ActionLink({
       rel="noreferrer"
       aria-label={label}
       className={cn(
-        "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5",
-        primary
-          ? "bg-foreground text-background hover:opacity-85"
-          : "border bg-background text-foreground hover:border-foreground/30 hover:bg-card",
+        "inline-flex h-10 items-center gap-1.5 border-b text-sm font-medium transition-colors",
+        primary ? "border-foreground text-foreground" : "border-line text-muted hover:border-foreground hover:text-foreground",
       )}
     >
       {children}
@@ -149,23 +126,28 @@ function ActionLink({
 
 export function Footer() {
   return (
-    <footer>
-      <div aria-hidden className="band-hatch h-6 border-b border-dashed">
-        <div className="mx-auto h-full max-w-[1000px] border-x border-dashed" />
-      </div>
-      <div className="border-b border-dashed">
-        <div className="mx-auto max-w-[1000px] border-x border-dashed px-6 py-10 text-center text-sm text-subtle">
-          <p>
-            Designed &amp; Developed by <span className="font-medium text-foreground">{site.name}</span>
-          </p>
-          <p className="mt-1.5">© {new Date().getFullYear()} · Made in Lucknow, India</p>
-          <div className="mt-5">
-            <BackToTop />
-          </div>
+    <footer className="portfolio-footer">
+      <div className="portfolio-wrap portfolio-footer__inner">
+        <div>
+          <Link className="portfolio-footer__name" href="/#top">
+            {site.name}
+          </Link>
+          <p>Developer in India</p>
         </div>
-      </div>
-      <div className="h-10">
-        <div className="mx-auto h-full max-w-[1000px] border-x border-dashed" />
+        <nav aria-label="Footer">
+          <Link href="/#work">Work</Link>
+          <Link href="/blogs">Writing &amp; Media</Link>
+          <Link href="/contact">Contact</Link>
+          <Link href="/experience">Experience</Link>
+          <Link href="/projects">All projects</Link>
+          <a href={`https://github.com/${site.githubUser}`} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          <a href="https://x.com/Naitik59974" target="_blank" rel="noreferrer">
+            X
+          </a>
+        </nav>
+        <small>© {new Date().getFullYear()} {site.name}</small>
       </div>
     </footer>
   );

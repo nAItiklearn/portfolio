@@ -1,175 +1,250 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Quote as QuoteIcon } from "lucide-react";
-import { projects, quote, site } from "@/lib/data";
-import { Row, SectionTitle, Spacer } from "@/components/layout";
-import { ContactGrid, ProjectGrid } from "@/components/sections";
-import { GithubActivity, TechStack } from "@/components/interactive";
-import { BannerVideo, CopyEmail, ProfileCard, Stickers } from "@/components/personal";
+import { ArrowUpRight, Github } from "lucide-react";
+import { GithubActivity } from "@/components/interactive";
+import { experience, projects, site } from "@/lib/data";
 
-// Hand-drawn style underlines (inspired by the screenshot): each highlight gets its own colour + stroke
-const ul = "font-medium text-foreground underline underline-offset-[5px] decoration-2 transition-colors";
-const wavy = `${ul} decoration-wavy decoration-sky-400 hover:text-sky-500`;
-const double = `${ul} decoration-double decoration-orange-400 hover:text-orange-500`;
-const dashed = `${ul} decoration-dashed decoration-fuchsia-400 hover:text-fuchsia-500`;
-const dotted = `${ul} decoration-dotted decoration-emerald-500 hover:text-emerald-600`;
-const solid = `${ul} decoration-violet-400 hover:text-violet-500`;
+const featuredProjects = projects.filter((project) => project.featured);
 
 export default function HomePage() {
   return (
-    <>
-      <div className="relative">
-      <Stickers />
-      {/* Banner */}
-      <Row innerClassName="px-2.5 py-2.5 sm:px-2.5">
-        <BannerVideo
-          src={site.banner}
-          poster={site.bannerPoster}
-          className="aspect-[2/1] w-full rounded-sm bg-band object-cover object-bottom sm:aspect-[12/5]"
-        />
-      </Row>
+    <div className="portfolio-home">
+      <section className="portfolio-hero" id="top" aria-labelledby="intro-title">
+        <div className="portfolio-wrap portfolio-hero__inner">
+          <div className="portfolio-hero__intro">
+            <p className="portfolio-eyebrow">India</p>
+            <h1 id="intro-title">Naitik Sahu</h1>
+            <p className="portfolio-hero__role">17. Developer, Windows app builder.</p>
+            <p className="portfolio-hero__lead">
+              I build open-source Windows apps, contribute to Hack Club, and recently hosted a
+              Boba Bash event. I&apos;m currently learning Rust.
+            </p>
+          </div>
+          <div className="portfolio-hero__highlights">
+            <article className="portfolio-hero__highlight">
+              <p className="portfolio-eyebrow">01 / BUILT</p>
+              <h2>dotDock</h2>
+              <p className="portfolio-hero__highlight-tagline">16 GitHub stars</p>
+              <p>A Nothing-inspired Windows launcher with a custom home screen.</p>
+            </article>
+            <article className="portfolio-hero__highlight">
+              <p className="portfolio-eyebrow">02 / COMMUNITY</p>
+              <h2>Hack Club</h2>
+              <p className="portfolio-hero__highlight-tagline">Boba Bash · Hack Club</p>
+              <p>Hosted a Boba Bash event and shipped projects with Hack Club.</p>
+            </article>
+            <article className="portfolio-hero__highlight">
+              <p className="portfolio-eyebrow">03 / LEARNING</p>
+              <h2>Rust</h2>
+              <p className="portfolio-hero__highlight-tagline">Current focus</p>
+              <p>Exploring systems programming through Windows apps.</p>
+            </article>
+          </div>
+          <div className="portfolio-hero__actions">
+            <Link className="portfolio-text-link" href="#work">Explore my work</Link>
+            <Link className="portfolio-text-link" href="/contact">Get in touch</Link>
+          </div>
+        </div>
+      </section>
 
-      {/* Profile */}
-      <Row innerClassName="py-6 sm:py-7">
-        <ProfileCard
-          name={site.name}
-          role={site.role}
-          location={site.location}
-          pfp={site.pfp}
-          photo={site.avatar}
-          song={site.themeSong}
-        />
-      </Row>
-      </div>
+      <section className="portfolio-section" id="work" aria-labelledby="work-title">
+        <div className="portfolio-wrap">
+          <div className="portfolio-section__heading">
+            <div>
+              <h2 id="work-title">Selected work</h2>
+            </div>
+            <Link className="portfolio-text-link" href="/projects">
+              All work <ArrowUpRight aria-hidden size={16} />
+            </Link>
+          </div>
 
-      <Spacer />
+          <div className="portfolio-projects">
+            {featuredProjects.map((project, index) => {
+              const projectUrl = project.website ?? project.repo ?? "/projects";
 
-      {/* About */}
-      <SectionTitle index="01">About</SectionTitle>
-      <Row innerClassName="py-6">
-        <ul className="list-disc space-y-4 pl-5 text-base leading-[1.9] text-foreground marker:text-subtle sm:text-lg sm:leading-[1.9]">
-          <li>
-            I&apos;m a 17 year old developer based in Lucknow, India, currently working through Harvard&apos;s{" "}
-            <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noreferrer" className={wavy}>
-              CS50
-            </a>
-            .
-          </li>
-          <li>
-            Alongside CS50, I&apos;ve started on <span className={double}>DSA</span>, solving problems on{" "}
-            <a href="https://leetcode.com" target="_blank" rel="noreferrer" className={double}>
-              LeetCode
-            </a>
-            , and learning <span className={dashed}>SQL</span>.
-          </li>
-          <li>
-            Founder &amp; builder of{" "}
-            <a href="https://polishot.cam/" target="_blank" rel="noreferrer" className={dashed}>
-              Polishot
-            </a>
-            ,{" "}
-            <a href="https://krovi.tech/" target="_blank" rel="noreferrer" className={wavy}>
-              Krovi
-            </a>{" "}
-            and{" "}
-            <a href="https://naitiklearn.github.io/krova/" target="_blank" rel="noreferrer" className={double}>
-              Krova
-            </a>{" "}
-            — small, free, local-first tools I wish existed.
-          </li>
-          <li>
-            Right now I&apos;m building{" "}
-            <a href="https://github.com/nAItiklearn/gituda" target="_blank" rel="noreferrer" className={`${solid} font-semibold decoration-[3px]`}>
-              gituda
-            </a>
-            .
-          </li>
-          <li>
-            I also tinker with <span className={dotted}>C, Linux &amp; AI models</span>, and contribute to open source
-            through{" "}
-            <a href="https://hackclub.com" target="_blank" rel="noreferrer" className={double}>
-              Hack Club
-            </a>
-            . Always building, constantly shipping.
-          </li>
-        </ul>
-      </Row>
+              return (
+                <article
+                  className={`portfolio-project portfolio-project--${project.slug}`}
+                  key={project.slug}
+                >
+                  <div className="portfolio-project__copy">
+                    <p className="portfolio-eyebrow">
+                      0{index + 1} / {project.tags.slice(0, 2).join(" · ")}
+                    </p>
+                    <h3>{project.name}</h3>
+                    <p className="portfolio-project__tagline">{project.tagline}</p>
+                    <p className="portfolio-project__description">{project.description}</p>
 
-      <Spacer />
+                    {project.slug === "dotdock" && (
+                      <div className="portfolio-proof">
+                        <a
+                          className="portfolio-proof__image"
+                          href="https://www.reddit.com/r/NothingTech/s/hKYocVpGk6"
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label="Open the Reddit discussion about dotDock"
+                        >
+                          <Image
+                            src="/projects/dotdock-reddit.png"
+                            alt='Reddit comment: "It feels illegal to use for free, really great work OP :)"'
+                            width={520}
+                            height={197}
+                            sizes="(max-width: 720px) 80vw, 290px"
+                          />
+                        </a>
+                        <a
+                          className="portfolio-proof__link"
+                          href="https://www.reddit.com/r/NothingTech/s/hKYocVpGk6"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Read the Reddit thread <ArrowUpRight aria-hidden size={15} />
+                        </a>
+                      </div>
+                    )}
 
-      {/* Contact */}
-      <SectionTitle index="02">Contact</SectionTitle>
-      <ContactGrid />
+                    <div className="portfolio-project__links">
+                      <a href={projectUrl} target="_blank" rel="noreferrer">
+                        Visit {project.name} <ArrowUpRight aria-hidden size={16} />
+                      </a>
+                      {project.repo && (
+                        <a href={project.repo} target="_blank" rel="noreferrer">
+                          Source code <Github aria-hidden size={15} />
+                        </a>
+                      )}
+                      {project.slug === "dotdock" && (
+                        <span className="portfolio-project__stars">16 GitHub stars</span>
+                      )}
+                    </div>
+                  </div>
 
-      <Spacer />
+                  <a
+                    className="portfolio-project__media"
+                    href={projectUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Visit ${project.name}`}
+                  >
+                    <Image
+                      src={project.image}
+                      alt={`${project.name} on Windows`}
+                      fill
+                      sizes="(max-width: 720px) 100vw, 58vw"
+                      priority={index === 0}
+                    />
+                    <span className="portfolio-project__media-arrow" aria-hidden="true">
+                      <ArrowUpRight size={20} />
+                    </span>
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-      {/* Projects */}
-      <SectionTitle
-        index="03"
-        right={
-          <Link
-            href="/projects"
-            className="group inline-flex items-center gap-1.5 text-[15px] text-foreground transition-colors hover:text-muted"
-          >
-            View all
-            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
-        }
+      <section
+        className="portfolio-section portfolio-section--about"
+        id="about"
+        aria-labelledby="about-title"
       >
-        Projects
-      </SectionTitle>
-      <ProjectGrid items={projects.filter((p) => p.featured)} />
-
-      <Spacer />
-
-      {/* Tech stack */}
-      <Row>
-        <TechStack />
-      </Row>
-
-      <Spacer />
-
-      {/* GitHub activity */}
-      <SectionTitle index="05">GitHub Activity</SectionTitle>
-      <Row>
-        <GithubActivity username={site.githubUser} />
-      </Row>
-
-      <Spacer />
-
-      {/* CTA */}
-      <SectionTitle index="06">Still here?</SectionTitle>
-      <Row innerClassName="flex flex-col items-center gap-6 py-16 text-center">
-        <p className="max-w-md text-base text-muted sm:text-lg">
-          You scrolled all the way down — that&apos;s basically a handshake. Let&apos;s build something together.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="portfolio-wrap portfolio-about">
+          <div>
+            <p className="portfolio-eyebrow">02 / About</p>
+            <h2 id="about-title">Building useful software for Windows.</h2>
+          </div>
+          <div className="portfolio-about__copy">
+            <p>
+              I&apos;m a 17-year-old developer from <strong>India</strong>. I build
+              <strong> Windows apps</strong>, contribute to Hack Club, and am learning{" "}
+              <strong>Rust</strong>.
+            </p>
+            <p>
+              Krovi brings local-first tools into one Windows app. I recently redesigned
+              its website.
+            </p>
+          </div>
           <a
-            href={`mailto:${site.email}`}
-            className="group inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-6 text-[15px] font-medium text-background shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:opacity-85 hover:shadow-md"
+            className="portfolio-krovi"
+            href="https://krovi.tech/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Visit the redesigned Krovi website"
           >
-            Say hi
-            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+            <span className="portfolio-krovi__media">
+              <Image
+                src="/projects/krovi-redesign.png"
+                alt="The redesigned Krovi website"
+                fill
+                sizes="(max-width: 720px) 100vw, 55vw"
+              />
+              <span className="portfolio-project__media-arrow" aria-hidden="true">
+                <ArrowUpRight size={20} />
+              </span>
+            </span>
           </a>
-          <CopyEmail email={site.email} />
         </div>
-      </Row>
+      </section>
 
-      <Spacer />
+      <section className="portfolio-section" id="experience" aria-labelledby="experience-title">
+        <div className="portfolio-wrap">
+          <div className="portfolio-section__heading">
+            <div>
+              <p className="portfolio-eyebrow">03 / Community</p>
+              <h2 id="experience-title">Hack Club, in person and online</h2>
+            </div>
+          </div>
 
-      {/* Quote */}
-      <Row innerClassName="flex flex-col items-center py-14 text-center">
-        <QuoteIcon className="size-6 text-subtle" strokeWidth={1.5} aria-hidden />
-        <blockquote className="mt-5 max-w-2xl font-serif text-3xl italic leading-snug text-foreground sm:text-4xl">
-          &ldquo;{quote.text}&rdquo;
-        </blockquote>
-        <div className="mt-6 flex items-center gap-4 text-subtle">
-          <span aria-hidden className="h-px w-10 bg-current opacity-60 sm:w-16" />
-          <cite className="text-xs font-medium uppercase not-italic tracking-[0.25em] text-muted">
-            {quote.author}
-          </cite>
-          <span aria-hidden className="h-px w-10 bg-current opacity-60 sm:w-16" />
+          <div className="portfolio-experience">
+            {experience.map((item) => (
+              <article className="portfolio-experience__item" key={`${item.org}-${item.role}`}>
+                <p className="portfolio-eyebrow">{item.context ?? item.period}</p>
+                <div>
+                  <h3>
+                    {item.role}{" "}
+                    {item.href ? (
+                      <a href={item.href} target="_blank" rel="noreferrer">
+                        {item.org} <ArrowUpRight aria-hidden size={16} />
+                      </a>
+                    ) : (
+                      item.org
+                    )}
+                  </h3>
+                  {item.points.map((point) => (
+                    <p key={point}>{point}</p>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </Row>
-    </>
+      </section>
+
+      <section className="portfolio-section" id="github-activity" aria-labelledby="github-title">
+        <div className="portfolio-wrap">
+          <div className="portfolio-section__heading">
+            <div>
+              <p className="portfolio-eyebrow">04 / GitHub</p>
+              <h2 id="github-title">GitHub activity</h2>
+            </div>
+          </div>
+          <GithubActivity username={site.githubUser} />
+        </div>
+      </section>
+
+      <section className="portfolio-contact" aria-labelledby="contact-title">
+        <div className="portfolio-wrap portfolio-contact__inner">
+          <div>
+            <p className="portfolio-eyebrow">05 / Contact</p>
+            <h2 id="contact-title">Let&apos;s make something useful.</h2>
+          </div>
+          <div className="portfolio-contact__links">
+            <Link className="portfolio-button portfolio-button--light" href="/contact">
+              Get in touch <ArrowUpRight aria-hidden size={17} />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

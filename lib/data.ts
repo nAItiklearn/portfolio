@@ -5,16 +5,9 @@
 export const site = {
   shortName: "Naitik",
   name: "Naitik Sahu",
-  role: "Software Developer & AI Builder",
-  location: "17, Lucknow, IND",
-  /** Home banner: silent looping clip + first-frame poster */
-  banner: "/banner.mp4",
-  bannerPoster: "/banner-poster.jpg",
-  /** Shown by default; the ◐ button flips to `avatar` (the real photo) */
+  role: "Developer building Windows apps",
+  location: "India",
   pfp: "/pfp.webp",
-  avatar: "/hero-sec/main-image.jpeg",
-  /** ▶ button next to the name plays this via Spotify */
-  themeSong: { trackId: "2R4AlwtrrkMaRKojcTIzmL", title: "For the First Time", artist: "Mac DeMarco" },
   email: "naiitik1526@gmail.com",
   githubUser: "nAItiklearn",
   url: "https://www.naitik.lol",
@@ -22,20 +15,11 @@ export const site = {
 
 export const socials = [
   { label: "GitHub", href: "https://github.com/nAItiklearn", icon: "github" },
+  { label: "X", href: "https://x.com/Naitik59974", icon: "x" },
   { label: "LinkedIn", href: "https://linkedin.com/in/nAItiklearn", icon: "linkedin" },
   { label: "Instagram", href: "https://instagram.com/naitiknyc", icon: "instagram" },
   { label: "Mail", href: "mailto:naiitik1526@gmail.com", icon: "mail" },
-  {
-    label: "Spotify",
-    href: "https://open.spotify.com/user/31ci6wgdmntssp7xz3qekxigx64u?si=291ba40828d24fbd",
-    icon: "spotify",
-  },
 ] as const;
-
-export const quote = {
-  text: "Larp it till you make it.",
-  author: "Naitik, probably",
-};
 
 export type Project = {
   slug: string;
@@ -54,6 +38,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "dotdock",
+    name: "dotDock",
+    tagline: "A Nothing-inspired launcher for Windows.",
+    description:
+      "An open-source desktop launcher with a customizable home screen, a replacement dock, and a notch for AI activity.",
+    image: "/projects/dotdock-screen.webp",
+    gradient: "from-neutral-200 via-stone-100 to-neutral-300",
+    tags: ["Windows", "Rust", "Tauri"],
+    repo: "https://github.com/nAItiklearn/dotDock",
+    website: "https://dotdock.vercel.app/",
+    featured: true,
+  },
+  {
     slug: "polishot",
     name: "Polishot",
     tagline: "Polished screenshots, private by default.",
@@ -63,7 +60,6 @@ export const projects: Project[] = [
     gradient: "from-orange-200 via-stone-100 to-red-300",
     tags: ["Windows", "Android", "On-device"],
     website: "https://polishot.cam/",
-    featured: true,
   },
   {
     slug: "krova",
@@ -84,12 +80,11 @@ export const projects: Project[] = [
     tagline: "Free tools in one desktop pill.",
     description:
       "A free, open-source Windows companion: a small pill at the top of your screen that opens into 19 tools. Local-first, no account, zero telemetry.",
-    image: "/projects/krovi.webp",
+    image: "/projects/krovi-redesign.png",
     gradient: "from-orange-200 via-stone-100 to-sky-300",
     tags: ["Rust", "Tauri", "Svelte"],
     repo: "https://github.com/nAItiklearn/krovi",
     website: "https://krovi.tech/",
-    featured: true,
   },
   {
     slug: "space-shooter",
@@ -237,19 +232,25 @@ export type Experience = {
   role: string;
   org: string;
   href?: string;
-  period: string;
+  period?: string;
+  context?: string;
   points: string[];
 };
 
 export const experience: Experience[] = [
+  {
+    role: "Host",
+    org: "Boba Bash",
+    context: "Hack Club event",
+    points: ["Hosted a Hack Club event in India."],
+  },
   {
     role: "Open Source Contributor",
     org: "Hack Club",
     href: "https://hackclub.com",
     period: "2024 — Present",
     points: [
-      "Contributing to open-source software and shipping projects through Hack Club programs like Pixl.",
-      "Built and deployed apps such as Rabbit Hole and Bias Detector on Hack Club infrastructure.",
+      "Contributed to and shipped open-source projects through Hack Club.",
     ],
   },
 ];

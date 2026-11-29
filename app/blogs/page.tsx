@@ -4,7 +4,7 @@ import { EmptyState, PageHeader, Row, Spacer } from "@/components/layout";
 import { blogs } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Blogs",
+  title: "Writing & Media",
   description: "Thoughts, notes, and things I've learned along the way.",
 };
 
@@ -19,7 +19,7 @@ export default function BlogsPage() {
 
   return (
     <>
-      <PageHeader title="Blogs" description="Thoughts, notes, and things I've learned along the way." />
+      <PageHeader title="Writing & Media" description="Thoughts, notes, and things I've learned along the way." />
       <Spacer />
       {posts.length === 0 ? (
         <Row>

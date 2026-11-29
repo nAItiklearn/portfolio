@@ -17,7 +17,7 @@ export default function ExperiencePage() {
           <div className="grid gap-3 sm:grid-cols-[11rem_1fr] sm:gap-8">
             <p className="flex items-center gap-2.5 font-mono text-xs text-subtle sm:pt-1.5">
               <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-foreground" />
-              {e.period}
+              {e.context ?? e.period}
             </p>
             <div>
               <h2 className="text-lg font-medium leading-snug">

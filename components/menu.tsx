@@ -1,12 +1,10 @@
 "use client";
 
-import { Github, Instagram, Linkedin, X } from "lucide-react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { Github, Instagram, Linkedin } from "lucide-react";
+import { motion } from "framer-motion";
 import { useState } from "react";
 
 export function Menu() {
-  const { scrollYProgress } = useScroll();
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const menuItems = [
@@ -14,7 +12,7 @@ export function Menu() {
     { label: "Projects", ariaLabel: "View projects", link: "#projects" },
     { label: "Me", ariaLabel: "About me section", link: "#me" },
     { label: "For Fun", ariaLabel: "View designs and stickers", link: "#for-fun" },
-    { label: "Contact", ariaLabel: "Contact and social links", link: "#contact" },
+    { label: "Contact", ariaLabel: "Contact and social links", link: "/contact" },
   ];
 
   const handleNavClick = (
@@ -29,7 +27,7 @@ export function Menu() {
         elem.scrollIntoView({ behavior: "smooth" });
         window.history.pushState(null, "", link);
       } else {
-        window.location.href = `/home${link}`;
+        window.location.assign(`/home${link}`);
       }
     }
   };

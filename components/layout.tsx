@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Full-width row with dashed rule, content constrained to the centered column. */
+/** Full-width row with content constrained to the centered column. */
 export function Row({
   children,
   className,
@@ -15,21 +15,17 @@ export function Row({
   id?: string;
 }) {
   return (
-    <div id={id} className={cn("border-b border-dashed scroll-mt-16", className)}>
-      <div className={cn("mx-auto max-w-[1000px] border-x border-dashed px-5 sm:px-6", innerClassName)}>
+    <div id={id} className={cn("border-b scroll-mt-16", className)}>
+      <div className={cn("mx-auto max-w-[1120px] px-5 sm:px-6", innerClassName)}>
         {children}
       </div>
     </div>
   );
 }
 
-/** Hatched spacer band between sections. */
+/** Open space between page sections. */
 export function Spacer() {
-  return (
-    <div aria-hidden className="band-hatch h-6 border-b border-dashed">
-      <div className="mx-auto h-full max-w-[1000px] border-x border-dashed" />
-    </div>
-  );
+  return <div aria-hidden className="h-10 sm:h-14" />;
 }
 
 export function SectionTitle({
@@ -46,7 +42,7 @@ export function SectionTitle({
 }) {
   return (
     <Row innerClassName="flex flex-wrap items-center justify-between gap-3 py-3">
-      <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-[2.6rem]">
+      <h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-5xl">
         {index && <SectionIndex value={index} />}
         {children}
         {aside && <span className="ml-3 align-middle font-mono text-[11px] text-subtle">{aside}</span>}
