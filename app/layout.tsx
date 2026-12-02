@@ -16,7 +16,7 @@ const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: `${site.name} — ${site.role}`, template: `%s · ${site.name}` },
-  description: `${site.name} is a 17-year-old developer from India, building Windows apps, contributing to Hack Club, and learning Rust.`,
+  description: `${site.name} is an open-source developer from India, contributing to Hack Club and learning Rust.`,
   metadataBase: new URL(site.url),
   openGraph: {
     title: site.name,

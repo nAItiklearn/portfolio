@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, PenLine } from "lucide-react";
+import Link from "next/link";
 import { EmptyState, PageHeader, Row, Spacer } from "@/components/layout";
-import { blogs } from "@/lib/data";
+import { getBlogPosts } from "@/lib/blog-content";
 
 export const metadata: Metadata = {
   title: "Writing & Media",
@@ -15,7 +16,7 @@ function formatDate(date: string) {
 }
 
 export default function BlogsPage() {
-  const posts = [...blogs].sort((a, b) => b.date.localeCompare(a.date));
+  const posts = getBlogPosts();
 
   return (
     <>
@@ -31,9 +32,9 @@ export default function BlogsPage() {
         </Row>
       ) : (
         posts.map((post) => (
-          <Row key={post.href} innerClassName="px-0 sm:px-0">
-            <a
-              href={post.href}
+          <Row key={post.slug} innerClassName="px-0 sm:px-0">
+            <Link
+              href={`/blogs/${post.slug}`}
               className="group block px-5 py-6 transition-colors hover:bg-card sm:px-6"
             >
               <div className="flex items-start justify-between gap-4">
@@ -42,7 +43,7 @@ export default function BlogsPage() {
               </div>
               <p className="mt-1 font-mono text-xs text-subtle">{formatDate(post.date)}</p>
               <p className="mt-3 text-[15px] leading-relaxed text-muted">{post.summary}</p>
-            </a>
+            </Link>
           </Row>
         ))
       )}

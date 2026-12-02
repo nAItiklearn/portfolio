@@ -186,7 +186,7 @@ export function About() {
             className="text-gray-600 font-medium max-w-4xl leading-relaxed"
             style={{ fontSize: "clamp(1.05rem, 2.2vw, 1.6rem)" }}
           >
-            I&apos;m a 17 year old developer based in Lucknow, India. currently learning system programming in C, machine learning, web development, and linux.
+            I&apos;m an open-source developer from India. I&apos;m learning systems programming, machine learning, web development, and Linux.
             <br />
             <br />
             Right now, I&apos;m focused on low-level projects, training and experimenting with AI models, and contributing to open-source software through Hack Club. Always building, constantly shipping, and excited to collaborate on meaningful projects.

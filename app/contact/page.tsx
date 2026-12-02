@@ -4,7 +4,7 @@ import { projects, site, socials } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact ${site.name} about Windows apps, projects, and Hack Club.`,
+  description: `Contact ${site.name} about open-source projects and Hack Club.`,
 };
 
 const onlineProfiles = socials.filter(

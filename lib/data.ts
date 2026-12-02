@@ -5,7 +5,7 @@
 export const site = {
   shortName: "Naitik",
   name: "Naitik Sahu",
-  role: "Developer building Windows apps",
+  role: "Open-source developer",
   location: "India",
   pfp: "/pfp.webp",
   email: "naiitik1526@gmail.com",
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     tagline: "Pygame arcade shooter.",
     description:
       "Arcade space shooter with custom sprite physics, particle explosions, dynamic wave difficulty, and real-time score tracking.",
-    image: "/projects/game.webp",
+    image: "/projects/game-clean.webp",
     gradient: "from-indigo-300 via-violet-100 to-indigo-400",
     tags: ["Python", "Pygame"],
     repo: "https://github.com/nAItiklearn/SPACE-SHOOTER",
@@ -235,6 +235,8 @@ export type Experience = {
   period?: string;
   context?: string;
   points: string[];
+  image?: string;
+  imageAlt?: string;
 };
 
 export const experience: Experience[] = [
@@ -243,6 +245,8 @@ export const experience: Experience[] = [
     org: "Boba Bash",
     context: "Hack Club event",
     points: ["Hosted a Hack Club event in India."],
+    image: "/experience/boba-bash-icard-new.jpg",
+    imageAlt: "Naitik's Boba Bash co-organizer iCard",
   },
   {
     role: "Open Source Contributor",
@@ -254,9 +258,6 @@ export const experience: Experience[] = [
     ],
   },
 ];
-
-/** Add posts here — they'll appear on /blogs. Empty = "coming soon" state. Date format: "YYYY-MM-DD". */
-export const blogs: { title: string; date: string; summary: string; href: string }[] = [];
 
 /** Add photos here — they'll appear on /clicks as a masonry grid. Put images in /public/clicks/. */
 export const clicks: { src: string; alt: string }[] = [];

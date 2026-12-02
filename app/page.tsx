@@ -14,7 +14,7 @@ export default function HomePage() {
           <div className="portfolio-hero__intro">
             <p className="portfolio-eyebrow">India</p>
             <h1 id="intro-title">Naitik Sahu</h1>
-            <p className="portfolio-hero__role">17. Developer, Windows app builder.</p>
+            <p className="portfolio-hero__role">Open-source developer.</p>
             <p className="portfolio-hero__lead">
               I build open-source Windows apps, contribute to Hack Club, and recently hosted a
               Boba Bash event. I&apos;m currently learning Rust.
@@ -41,7 +41,7 @@ export default function HomePage() {
             </article>
           </div>
           <div className="portfolio-hero__actions">
-            <Link className="portfolio-text-link" href="#work">Explore my work</Link>
+            <Link className="portfolio-text-link" href="/projects">Explore my work</Link>
             <Link className="portfolio-text-link" href="/contact">Get in touch</Link>
           </div>
         </div>
@@ -145,24 +145,22 @@ export default function HomePage() {
 
       <section
         className="portfolio-section portfolio-section--about"
-        id="about"
-        aria-labelledby="about-title"
+        id="krovi-redesign"
+        aria-labelledby="krovi-title"
       >
-        <div className="portfolio-wrap portfolio-about">
-          <div>
-            <p className="portfolio-eyebrow">02 / About</p>
-            <h2 id="about-title">Building useful software for Windows.</h2>
-          </div>
-          <div className="portfolio-about__copy">
-            <p>
-              I&apos;m a 17-year-old developer from <strong>India</strong>. I build
-              <strong> Windows apps</strong>, contribute to Hack Club, and am learning{" "}
-              <strong>Rust</strong>.
-            </p>
-            <p>
-              Krovi brings local-first tools into one Windows app. I recently redesigned
-              its website.
-            </p>
+        <div className="portfolio-wrap">
+          <div className="portfolio-section__heading">
+            <div>
+              <p className="portfolio-eyebrow">02 / Krovi</p>
+              <h2 id="krovi-title">Productivity tools should be free.</h2>
+              <p className="portfolio-krovi__intro">
+                I believe Windows productivity apps should be free and open source. That&apos;s
+                why I made Krovi: a collection of everyday tools in one small desktop pill.
+              </p>
+            </div>
+            <a className="portfolio-text-link" href="https://krovi.tech/" target="_blank" rel="noreferrer">
+              Visit Krovi <ArrowUpRight aria-hidden size={16} />
+            </a>
           </div>
           <a
             className="portfolio-krovi"
@@ -176,7 +174,7 @@ export default function HomePage() {
                 src="/projects/krovi-redesign.png"
                 alt="The redesigned Krovi website"
                 fill
-                sizes="(max-width: 720px) 100vw, 55vw"
+                sizes="(max-width: 720px) 100vw, 1200px"
               />
               <span className="portfolio-project__media-arrow" aria-hidden="true">
                 <ArrowUpRight size={20} />

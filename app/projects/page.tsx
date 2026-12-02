@@ -4,14 +4,14 @@ import { ProjectGrid } from "@/components/sections";
 import { projects, site } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Projects",
-  description: "Things I've built, broken, and shipped.",
+  title: "Work",
+  description: "Open-source projects and software I've built.",
 };
 
 export default function ProjectsPage() {
   return (
     <>
-      <PageHeader title="Projects" description="Things I've built, broken, and shipped." />
+      <PageHeader title="Work" description="Open-source projects and software I've built." />
       <Spacer />
       <h2 className="sr-only">All projects</h2>
       <ProjectGrid items={projects} />

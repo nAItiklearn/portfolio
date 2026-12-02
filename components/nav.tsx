@@ -19,13 +19,13 @@ export function Nav() {
         </Link>
 
         <div className="hidden items-center gap-6 text-base sm:flex">
-          <Link className="nav-link" href="/#work">
+          <Link className="nav-link" href="/projects">
             Work
           </Link>
           <Link className="nav-link" href="/blogs">
             Writing &amp; Media
           </Link>
-          <Link className="nav-link" href="/#about">
+          <Link className="nav-link" href="/about">
             About
           </Link>
           <Link className="nav-link" href="/contact">
@@ -44,9 +44,9 @@ export function Nav() {
               <Menu aria-hidden size={19} />
             </summary>
             <div className="absolute right-0 top-11 z-10 flex min-w-48 flex-col border bg-background p-2 shadow-lg shadow-black/5">
-              <MobileNavLink href="/#work">Work</MobileNavLink>
+              <MobileNavLink href="/projects">Work</MobileNavLink>
               <MobileNavLink href="/blogs">Writing &amp; Media</MobileNavLink>
-              <MobileNavLink href="/#about">About</MobileNavLink>
+              <MobileNavLink href="/about">About</MobileNavLink>
               <MobileNavLink href="/contact">Contact</MobileNavLink>
             </div>
           </details>
